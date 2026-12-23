@@ -1,0 +1,39 @@
+@host = http://localhost:5080
+# Credenciais lidas do arquivo .env nesta pasta (fora do Git). Copie .env.example para .env.
+
+### 1) Login (OAuth 2 password grant) -> copie o access_token
+# @name login
+POST {{host}}/token
+Content-Type: application/x-www-form-urlencoded
+
+grant_type=password&username={{$dotenv ADMIN_EMAIL}}&password={{$dotenv ADMIN_PASSWORD}}
+
+###
+@token = {{login.response.body.access_token}}
+
+### 2) Usuário logado
+GET {{host}}/v1/auth/me
+Authorization: Bearer {{token}}
+
+### 3) Listar usuários (Admin)
+GET {{host}}/v1/auth/users
+Authorization: Bearer {{token}}
+
+### 4) Criar usuário (Admin)
+POST {{host}}/v1/auth/register
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "name": "maria",
+  "email": "maria@teste.com",
+  "phoneNumber": null,
+  "password": "Maria@12345",
+  "role": "User"
+}
+
+### 5) Renovar o access token (usa o cookie refresh_token recebido no login)
+POST {{host}}/token/refresh
+
+### 6) Logout
+POST {{host}}/token/logout

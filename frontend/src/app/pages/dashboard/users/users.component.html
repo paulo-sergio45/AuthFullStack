@@ -1,0 +1,28 @@
+<h2>Usuários</h2>
+
+@if (loading()) {
+  <p>Carregando…</p>
+} @else if (error()) {
+  <p role="alert">{{ error() }}</p>
+} @else {
+  <table mat-table [dataSource]="users()">
+    <ng-container matColumnDef="username">
+      <th mat-header-cell *matHeaderCellDef>Usuário</th>
+      <td mat-cell *matCellDef="let u">{{ u.username }}</td>
+    </ng-container>
+    <ng-container matColumnDef="email">
+      <th mat-header-cell *matHeaderCellDef>E-mail</th>
+      <td mat-cell *matCellDef="let u">{{ u.email }}</td>
+    </ng-container>
+    <ng-container matColumnDef="roles">
+      <th mat-header-cell *matHeaderCellDef>Perfis</th>
+      <td mat-cell *matCellDef="let u">{{ u.roles.join(', ') }}</td>
+    </ng-container>
+    <ng-container matColumnDef="emailConfirmed">
+      <th mat-header-cell *matHeaderCellDef>E-mail confirmado</th>
+      <td mat-cell *matCellDef="let u">{{ u.emailConfirmed ? 'Sim' : 'Não' }}</td>
+    </ng-container>
+    <tr mat-header-row *matHeaderRowDef="columns"></tr>
+    <tr mat-row *matRowDef="let row; columns: columns"></tr>
+  </table>
+}

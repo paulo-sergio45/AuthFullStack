@@ -1,0 +1,15 @@
+<mat-toolbar>
+  <button mat-icon-button aria-label="Menu icon">
+    <mat-icon>menu</mat-icon>
+  </button>
+  <span>Meu Painel</span>
+  <span class="header-spacer"></span>
+  @if (auth.isAuthenticated()) {
+    <a mat-button routerLink="/home">Início</a>
+    @if (auth.isAdmin()) {
+      <a mat-button routerLink="/dashboard/users">Usuários</a>
+    }
+    <span class="header-user">{{ auth.currentUser()?.email }}</span>
+    <button mat-raised-button type="button" (click)="logout()">Logout</button>
+  }
+</mat-toolbar>

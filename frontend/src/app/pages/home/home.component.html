@@ -1,0 +1,6 @@
+<div class="wrapper">
+  <h1>Você está logado!</h1>
+  @if (user(); as u) {
+    <p>{{ u.username }} ({{ u.email }}) — perfis: {{ u.roles.join(', ') || 'nenhum' }}</p>
+  }
+</div>
